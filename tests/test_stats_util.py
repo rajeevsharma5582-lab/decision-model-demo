@@ -1,5 +1,5 @@
 import pytest
-from stats_util import weighted_mean,  normalize_scores,  count_above,  value_range,  mean
+from stats_util import rank_options,  classify_score,  moving_average,  weighted_mean,  normalize_scores,  count_above,  value_range,  mean
 
 
 def test_mean_normal():
@@ -153,24 +153,97 @@ def test_weighted_mean_zero_total_weight():
 
 
 import pytest
-from stats_util import rank_options
+from stats_util import population_stddev
 
+def test_population_stddev_empty():
+    with pytest.raises(ValueError):
+        population_stddev([])
+
+def test_population_stddev_single():
+    assert population_stddev([5]) == 0.0
+
+def test_population_stddev_constant():
+    assert population_stddev([3, 3, 3, 3]) == 0.0
+
+def test_population_stddev_basic():
+    # Population stddev of [2, 4, 4, 4, 5, 5, 7, 9]
+    # Mean = 5, Squared diffs = [9, 1, 1, 1, 0, 0, 4, 16], Sum = 32
+    # Variance = 32 / 8 = 4, StdDev = 2.0
+    values = [2, 4, 4, 4, 5, 5, 7, 9]
+    assert population_stddev(values) == 2.0
+
+
+def test_weighted_mean_zero_total_weight():
+    with pytest.raises(ValueError):
+        weighted_mean([1, 2], [0, 0])
+
+
+import pytest
+from stats_util import moving_average
+
+def test_moving_average_window_one():
+    assert moving_average([1, 2, 3], 1) == [1.0, 2.0, 3.0]
+
+def test_moving_average_standard():
+    assert moving_average([1, 2, 3, 4, 5], 3) == [2.0, 3.0, 4.0]
+
+def test_moving_average_invalid_windows():
+    with pytest.raises(ValueError):
+        moving_average([1, 2, 3], 0)
+    with pytest.raises(ValueError):
+        moving_average([1, 2, 3], -1)
+    with pytest.raises(ValueError):
+        moving_average([1, 2, 3], 4)
+
+
+def test_weighted_mean_zero_total_weight():
+    with pytest.raises(ValueError):
+        weighted_mean([1, 2], [0, 0])
+
+
+import pytest
+from stats_util import classify_score
+
+def test_classify_score_low():
+    assert classify_score(5, 10, 20) == 'low'
+    assert classify_score(9.9, 10, 20) == 'low'
+
+def test_classify_score_medium():
+    assert classify_score(10, 10, 20) == 'medium'
+    assert classify_score(15, 10, 20) == 'medium'
+    assert classify_score(19.9, 10, 20) == 'medium'
+
+def test_classify_score_high():
+    assert classify_score(20, 10, 20) == 'high'
+    assert classify_score(25, 10, 20) == 'high'
+
+def test_classify_score_invalid_thresholds():
+    with pytest.raises(ValueError):
+        classify_score(15, 20, 10)
+    with pytest.raises(ValueError):
+        classify_score(15, 15, 15)
+
+
+def test_weighted_mean_zero_total_weight():
+    with pytest.raises(ValueError):
+        weighted_mean([1, 2], [0, 0])
+
+
+import pytest
+from stats_util import rank_options
 
 def test_rank_options_basic():
     scores = {"apple": 10, "banana": 25, "cherry": 15}
     assert rank_options(scores) == ["banana", "cherry", "apple"]
-
 
 def test_rank_options_ties():
     # Insertion order should be preserved for equal scores
     scores = {"apple": 10, "banana": 20, "cherry": 20, "date": 5}
     assert rank_options(scores) == ["banana", "cherry", "apple", "date"]
 
-
 def test_rank_options_empty():
     scores = {}
     assert rank_options(scores) == []
-
 
 def test_rank_options_input_unchanged():
     scores = {"a": 1, "b": 2}

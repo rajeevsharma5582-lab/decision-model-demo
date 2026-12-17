@@ -70,6 +70,51 @@ def weighted_mean(values, weights):
     return sum(v * w for v, w in zip(values, weights)) / total_weight
 
 
+def population_stddev(values):
+    """Calculate the population standard deviation of a sequence of numbers."""
+    if not values:
+        raise ValueError("values cannot be empty")
+    
+    n = len(values)
+    if n <= 1:
+        return 0.0
+        
+    mu = mean(values)
+    variance = sum((x - mu) ** 2 for x in values) / n
+    return variance ** 0.5
+
+
+def moving_average(values, window):
+    if window <= 0 or window > len(values):
+        raise ValueError("Invalid window size")
+    
+    float_values = [float(v) for v in values]
+    if window == 1:
+        return float_values
+        
+    result = []
+    current_sum = sum(float_values[:window])
+    result.append(current_sum / window)
+    
+    for i in range(window, len(float_values)):
+        current_sum += float_values[i] - float_values[i - window]
+        result.append(current_sum / window)
+        
+    return result
+
+
+def classify_score(score, low_threshold, high_threshold):
+    if low_threshold >= high_threshold:
+        raise ValueError("low_threshold must be strictly less than high_threshold")
+    
+    if score < low_threshold:
+        return 'low'
+    elif score < high_threshold:
+        return 'medium'
+    else:
+        return 'high'
+
+
 def rank_options(scores: dict) -> list:
     """Sorts option names by descending score, ties preserve insertion order.
 
