@@ -68,3 +68,15 @@ def weighted_mean(values, weights):
         raise ValueError("Total weight cannot be zero.")
         
     return sum(v * w for v, w in zip(values, weights)) / total_weight
+
+
+def classify_score(score, low_threshold, high_threshold):
+    if low_threshold >= high_threshold:
+        raise ValueError("low_threshold must be strictly less than high_threshold")
+    
+    if score < low_threshold:
+        return 'low'
+    elif score < high_threshold:
+        return 'medium'
+    else:
+        return 'high'
