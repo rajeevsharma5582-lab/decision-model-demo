@@ -101,3 +101,15 @@ def moving_average(values, window):
         result.append(current_sum / window)
         
     return result
+
+
+def classify_score(score, low_threshold, high_threshold):
+    if low_threshold >= high_threshold:
+        raise ValueError("low_threshold must be strictly less than high_threshold")
+    
+    if score < low_threshold:
+        return 'low'
+    elif score < high_threshold:
+        return 'medium'
+    else:
+        return 'high'
