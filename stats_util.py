@@ -130,3 +130,9 @@ def clamp(value, low, high):
     if low > high:
         raise ValueError("low cannot be greater than high")
     return max(low, min(value, high))
+
+
+def percentage_change(old, new):
+    if old == 0:
+        raise ValueError("old cannot be zero")
+    return float(((new - old) / old) * 100)
