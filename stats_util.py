@@ -113,3 +113,14 @@ def classify_score(score, low_threshold, high_threshold):
         return 'medium'
     else:
         return 'high'
+
+
+def rank_options(scores: dict) -> list:
+    """Sorts option names by descending score, ties preserve insertion order.
+
+    Empty mapping returns [], input mapping remains unchanged.
+    """
+    if not scores:
+        return []
+    # sorted() is stable, preserving insertion order for ties
+    return sorted(scores.keys(), key=scores.get, reverse=True)

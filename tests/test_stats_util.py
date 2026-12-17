@@ -1,5 +1,5 @@
 import pytest
-from stats_util import classify_score,  moving_average,  weighted_mean,  normalize_scores,  count_above,  value_range,  mean
+from stats_util import rank_options,  classify_score,  moving_average,  weighted_mean,  normalize_scores,  count_above,  value_range,  mean
 
 
 def test_mean_normal():
@@ -222,3 +222,31 @@ def test_classify_score_invalid_thresholds():
         classify_score(15, 20, 10)
     with pytest.raises(ValueError):
         classify_score(15, 15, 15)
+
+
+def test_weighted_mean_zero_total_weight():
+    with pytest.raises(ValueError):
+        weighted_mean([1, 2], [0, 0])
+
+
+import pytest
+from stats_util import rank_options
+
+def test_rank_options_basic():
+    scores = {"apple": 10, "banana": 25, "cherry": 15}
+    assert rank_options(scores) == ["banana", "cherry", "apple"]
+
+def test_rank_options_ties():
+    # Insertion order should be preserved for equal scores
+    scores = {"apple": 10, "banana": 20, "cherry": 20, "date": 5}
+    assert rank_options(scores) == ["banana", "cherry", "apple", "date"]
+
+def test_rank_options_empty():
+    scores = {}
+    assert rank_options(scores) == []
+
+def test_rank_options_input_unchanged():
+    scores = {"a": 1, "b": 2}
+    scores_copy = scores.copy()
+    rank_options(scores)
+    assert scores == scores_copy
