@@ -124,3 +124,9 @@ def rank_options(scores: dict) -> list:
         return []
     # sorted() is stable, preserving insertion order for ties
     return sorted(scores.keys(), key=scores.get, reverse=True)
+
+
+def percentage_change(old, new):
+    if old == 0:
+        raise ValueError("old cannot be zero")
+    return float(((new - old) / old) * 100)
