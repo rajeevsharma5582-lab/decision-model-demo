@@ -1,5 +1,5 @@
 import pytest
-from stats_util import percentage_change,  rank_options,  classify_score,  moving_average,  weighted_mean,  normalize_scores,  count_above,  value_range,  mean
+from stats_util import z_score,  percentage_change,  rank_options,  classify_score,  moving_average,  weighted_mean,  normalize_scores,  count_above,  value_range,  mean
 
 
 def test_mean_normal():
@@ -296,3 +296,29 @@ def test_percentage_change_decrease():
 def test_percentage_change_zero_old_raises_value_error():
     with pytest.raises(ValueError):
         percentage_change(0, 100)
+
+
+def test_rank_options_input_unchanged():
+    scores = {"a": 1, "b": 2}
+    scores_copy = scores.copy()
+    rank_options(scores)
+    assert scores == scores_copy
+
+
+import pytest
+from stats_util import z_score
+
+def test_z_score_basic():
+    values = [2, 4, 4, 4, 5, 5, 7, 9]
+    # mean = 5, population std dev = 2
+    assert z_score(7, values) == 1.0
+    assert z_score(3, values) == -1.0
+    assert z_score(5, values) == 0.0
+
+def test_z_score_empty_values():
+    with pytest.raises(ValueError):
+        z_score(5, [])
+
+def test_z_score_constant_values():
+    with pytest.raises(ValueError):
+        z_score(5, [5, 5, 5, 5])
