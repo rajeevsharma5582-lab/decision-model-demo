@@ -250,3 +250,22 @@ def test_rank_options_input_unchanged():
     scores_copy = scores.copy()
     rank_options(scores)
     assert scores == scores_copy
+
+
+import pytest
+from stats_util import z_score
+
+def test_z_score_basic():
+    values = [2, 4, 4, 4, 5, 5, 7, 9]
+    # mean = 5, population std dev = 2
+    assert z_score(7, values) == 1.0
+    assert z_score(3, values) == -1.0
+    assert z_score(5, values) == 0.0
+
+def test_z_score_empty_values():
+    with pytest.raises(ValueError):
+        z_score(5, [])
+
+def test_z_score_constant_values():
+    with pytest.raises(ValueError):
+        z_score(5, [5, 5, 5, 5])
