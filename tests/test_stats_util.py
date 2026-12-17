@@ -82,3 +82,29 @@ def test_count_above_all_exceed():
 
 def test_count_above_with_floats():
     assert count_above([1.5, 2.5, 3.5], 2.0) == 2
+
+
+import pytest
+from stats_util import weighted_mean
+
+def test_weighted_mean_valid():
+    assert weighted_mean([1, 2, 3], [1, 2, 1]) == pytest.approx(2.0)
+    assert weighted_mean([10, 20], [0.5, 1.5]) == pytest.approx(17.5)
+
+def test_weighted_mean_unequal_lengths():
+    with pytest.raises(ValueError):
+        weighted_mean([1, 2], [1])
+
+def test_weighted_mean_empty():
+    with pytest.raises(ValueError):
+        weighted_mean([], [])
+    with pytest.raises(ValueError):
+        weighted_mean([1, 2], [])
+
+def test_weighted_mean_negative_weights():
+    with pytest.raises(ValueError):
+        weighted_mean([1, 2], [1, -1])
+
+def test_weighted_mean_zero_total_weight():
+    with pytest.raises(ValueError):
+        weighted_mean([1, 2], [0, 0])
