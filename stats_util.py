@@ -68,3 +68,17 @@ def weighted_mean(values, weights):
         raise ValueError("Total weight cannot be zero.")
         
     return sum(v * w for v, w in zip(values, weights)) / total_weight
+
+
+def population_stddev(values):
+    """Calculate the population standard deviation of a sequence of numbers."""
+    if not values:
+        raise ValueError("values cannot be empty")
+    
+    n = len(values)
+    if n <= 1:
+        return 0.0
+        
+    mu = mean(values)
+    variance = sum((x - mu) ** 2 for x in values) / n
+    return variance ** 0.5
