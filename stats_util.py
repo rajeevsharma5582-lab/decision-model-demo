@@ -53,3 +53,18 @@ def normalize_scores(values):
         return [0.0 for _ in values]
         
     return [(v - min_val) / (max_val - min_val) for v in values]
+
+
+def weighted_mean(values, weights):
+    if not values or not weights:
+        raise ValueError("Values and weights cannot be empty.")
+    if len(values) != len(weights):
+        raise ValueError("Values and weights must have the same length.")
+    if any(w < 0 for w in weights):
+        raise ValueError("Weights cannot be negative.")
+    
+    total_weight = sum(weights)
+    if total_weight == 0:
+        raise ValueError("Total weight cannot be zero.")
+        
+    return sum(v * w for v, w in zip(values, weights)) / total_weight
