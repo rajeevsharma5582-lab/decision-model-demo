@@ -1,5 +1,5 @@
 import pytest
-from stats_util import mean
+from stats_util import count_above,  value_range,  mean
 
 
 def test_mean_normal():
@@ -15,25 +15,70 @@ def test_mean_empty():
         mean([])
 
 
-from stats_util import count_above
+import pytest
+from stats_util import median
 
+def test_median_odd_number_of_elements():
+    assert median([3, 1, 2]) == 2
+
+def test_median_even_number_of_elements():
+    assert median([4, 1, 3, 2]) == 2.5
+
+def test_median_single_element():
+    assert median([42]) == 42
+
+def test_median_empty_raises_value_error():
+    with pytest.raises(ValueError):
+        median([])
+
+def test_median_original_input_unchanged():
+    original = [3, 1, 2]
+    copy = list(original)
+    median(original)
+    assert original == copy
+
+
+def test_mean_empty():
+    with pytest.raises(ValueError):
+        mean([])
+
+
+import pytest
+from stats_util import value_range
+
+def test_value_range_basic():
+    assert value_range([1, 5, 9]) == 8
+
+def test_value_range_negatives():
+    assert value_range([-5, -1, 3]) == 8
+
+def test_value_range_single_value():
+    assert value_range([42]) == 0
+
+def test_value_range_empty():
+    with pytest.raises(ValueError):
+        value_range([])
+
+
+def test_mean_empty():
+    with pytest.raises(ValueError):
+        mean([])
+
+
+from stats_util import count_above
 
 def test_count_above_empty():
     assert count_above([], 5) == 0
-
 
 def test_count_above_none_exceed():
     assert count_above([1, 2, 3, 4, 5], 5) == 0
     assert count_above([1, 2, 3], 10) == 0
 
-
 def test_count_above_some_exceed():
     assert count_above([1, 5, 10, 3, 8], 5) == 2
 
-
 def test_count_above_all_exceed():
     assert count_above([6, 7, 8], 5) == 3
-
 
 def test_count_above_with_floats():
     assert count_above([1.5, 2.5, 3.5], 2.0) == 2
