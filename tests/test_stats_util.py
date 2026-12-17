@@ -150,3 +150,26 @@ def test_weighted_mean_negative_weights():
 def test_weighted_mean_zero_total_weight():
     with pytest.raises(ValueError):
         weighted_mean([1, 2], [0, 0])
+
+
+import pytest
+from stats_util import classify_score
+
+def test_classify_score_low():
+    assert classify_score(5, 10, 20) == 'low'
+    assert classify_score(9.9, 10, 20) == 'low'
+
+def test_classify_score_medium():
+    assert classify_score(10, 10, 20) == 'medium'
+    assert classify_score(15, 10, 20) == 'medium'
+    assert classify_score(19.9, 10, 20) == 'medium'
+
+def test_classify_score_high():
+    assert classify_score(20, 10, 20) == 'high'
+    assert classify_score(25, 10, 20) == 'high'
+
+def test_classify_score_invalid_thresholds():
+    with pytest.raises(ValueError):
+        classify_score(15, 20, 10)
+    with pytest.raises(ValueError):
+        classify_score(15, 15, 15)
