@@ -124,3 +124,19 @@ def rank_options(scores: dict) -> list:
         return []
     # sorted() is stable, preserving insertion order for ties
     return sorted(scores.keys(), key=scores.get, reverse=True)
+
+
+def z_score(value, values):
+    if not values:
+        raise ValueError("Values list cannot be empty.")
+    
+    m = mean(values)
+    
+    # Calculate population standard deviation
+    variance = sum((x - m) ** 2 for x in values) / len(values)
+    stddev = variance ** 0.5
+    
+    if stddev == 0:
+        raise ValueError("Population standard deviation cannot be zero (constant values).")
+        
+    return (value - m) / stddev
