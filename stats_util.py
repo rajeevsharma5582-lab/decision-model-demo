@@ -124,3 +124,9 @@ def rank_options(scores: dict) -> list:
         return []
     # sorted() is stable, preserving insertion order for ties
     return sorted(scores.keys(), key=scores.get, reverse=True)
+
+
+def clamp(value, low, high):
+    if low > high:
+        raise ValueError("low cannot be greater than high")
+    return max(low, min(value, high))
