@@ -33,3 +33,18 @@ def count_above(values, threshold):
     Equal values are not counted. Empty returns 0.
     """
     return sum(1 for v in values if v > threshold)
+
+
+def weighted_mean(values, weights):
+    if not values or not weights:
+        raise ValueError("Values and weights cannot be empty.")
+    if len(values) != len(weights):
+        raise ValueError("Values and weights must have the same length.")
+    if any(w < 0 for w in weights):
+        raise ValueError("Weights cannot be negative.")
+    
+    total_weight = sum(weights)
+    if total_weight == 0:
+        raise ValueError("Total weight cannot be zero.")
+        
+    return sum(v * w for v, w in zip(values, weights)) / total_weight
