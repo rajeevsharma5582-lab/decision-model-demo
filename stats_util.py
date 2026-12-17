@@ -82,3 +82,22 @@ def population_stddev(values):
     mu = mean(values)
     variance = sum((x - mu) ** 2 for x in values) / n
     return variance ** 0.5
+
+
+def moving_average(values, window):
+    if window <= 0 or window > len(values):
+        raise ValueError("Invalid window size")
+    
+    float_values = [float(v) for v in values]
+    if window == 1:
+        return float_values
+        
+    result = []
+    current_sum = sum(float_values[:window])
+    result.append(current_sum / window)
+    
+    for i in range(window, len(float_values)):
+        current_sum += float_values[i] - float_values[i - window]
+        result.append(current_sum / window)
+        
+    return result
