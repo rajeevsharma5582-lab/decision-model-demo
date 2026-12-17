@@ -1,5 +1,5 @@
 import pytest
-from stats_util import count_above,  value_range,  mean
+from stats_util import normalize_scores,  count_above,  value_range,  mean
 
 
 def test_mean_normal():
@@ -99,3 +99,24 @@ def test_proportion_above_all():
 def test_proportion_above_empty():
     with pytest.raises(ValueError):
         proportion_above([], 1)
+
+
+def test_count_above_with_floats():
+    assert count_above([1.5, 2.5, 3.5], 2.0) == 2
+
+
+import pytest
+from stats_util import normalize_scores
+
+def test_normalize_scores_standard():
+    assert normalize_scores([1, 2, 3, 4, 5]) == [0.0, 0.25, 0.5, 0.75, 1.0]
+
+def test_normalize_scores_constant():
+    assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]
+
+def test_normalize_scores_empty():
+    with pytest.raises(ValueError):
+        normalize_scores([])
+
+def test_normalize_scores_single():
+    assert normalize_scores([42]) == [0.0]
