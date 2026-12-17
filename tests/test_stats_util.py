@@ -1,5 +1,5 @@
 import pytest
-from stats_util import rank_options,  classify_score,  moving_average,  weighted_mean,  normalize_scores,  count_above,  value_range,  mean
+from stats_util import z_score,  percentage_change,  rank_options,  classify_score,  moving_average,  weighted_mean,  normalize_scores,  count_above,  value_range,  mean
 
 
 def test_mean_normal():
@@ -244,6 +244,59 @@ def test_rank_options_ties():
 def test_rank_options_empty():
     scores = {}
     assert rank_options(scores) == []
+
+def test_rank_options_input_unchanged():
+    scores = {"a": 1, "b": 2}
+    scores_copy = scores.copy()
+    rank_options(scores)
+    assert scores == scores_copy
+
+
+import pytest
+from stats_util import clamp
+
+
+def test_clamp_within_range():
+    assert clamp(5, 0, 10) == 5
+
+
+def test_clamp_below_low():
+    assert clamp(-5, 0, 10) == 0
+
+
+def test_clamp_above_high():
+    assert clamp(15, 0, 10) == 10
+
+
+def test_clamp_equal_bounds():
+    assert clamp(5, 5, 5) == 5
+
+
+def test_clamp_invalid_bounds():
+    with pytest.raises(ValueError):
+        clamp(5, 10, 0)
+
+
+def test_rank_options_input_unchanged():
+    scores = {"a": 1, "b": 2}
+    scores_copy = scores.copy()
+    rank_options(scores)
+    assert scores == scores_copy
+
+
+import pytest
+from stats_util import percentage_change
+
+def test_percentage_change_increase():
+    assert percentage_change(100, 150) == 50.0
+
+def test_percentage_change_decrease():
+    assert percentage_change(200, 100) == -50.0
+
+def test_percentage_change_zero_old_raises_value_error():
+    with pytest.raises(ValueError):
+        percentage_change(0, 100)
+
 
 def test_rank_options_input_unchanged():
     scores = {"a": 1, "b": 2}
