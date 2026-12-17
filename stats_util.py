@@ -33,3 +33,16 @@ def count_above(values, threshold):
     Equal values are not counted. Empty returns 0.
     """
     return sum(1 for v in values if v > threshold)
+
+
+def normalize_scores(values):
+    if not values:
+        raise ValueError("Values list cannot be empty.")
+    
+    min_val = min(values)
+    max_val = max(values)
+    
+    if min_val == max_val:
+        return [0.0 for _ in values]
+        
+    return [(v - min_val) / (max_val - min_val) for v in values]
