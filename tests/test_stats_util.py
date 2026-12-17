@@ -82,3 +82,20 @@ def test_count_above_all_exceed():
 
 def test_count_above_with_floats():
     assert count_above([1.5, 2.5, 3.5], 2.0) == 2
+
+
+import pytest
+from stats_util import proportion_above
+
+def test_proportion_above_basic():
+    assert proportion_above([1, 2, 3, 4, 5], 2) == 0.6
+
+def test_proportion_above_none():
+    assert proportion_above([1, 2, 3], 5) == 0.0
+
+def test_proportion_above_all():
+    assert proportion_above([2, 3, 4], 1) == 1.0
+
+def test_proportion_above_empty():
+    with pytest.raises(ValueError):
+        proportion_above([], 1)

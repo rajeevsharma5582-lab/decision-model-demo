@@ -33,3 +33,10 @@ def count_above(values, threshold):
     Equal values are not counted. Empty returns 0.
     """
     return sum(1 for v in values if v > threshold)
+
+
+def proportion_above(values, threshold):
+    if not values:
+        raise ValueError("Values list cannot be empty.")
+    count = sum(1 for v in values if v > threshold)
+    return count / len(values)
