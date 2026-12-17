@@ -1,5 +1,5 @@
 import pytest
-from stats_util import weighted_mean,  normalize_scores,  count_above,  value_range,  mean
+from stats_util import moving_average,  weighted_mean,  normalize_scores,  count_above,  value_range,  mean
 
 
 def test_mean_normal():
@@ -146,6 +146,32 @@ def test_weighted_mean_empty():
 def test_weighted_mean_negative_weights():
     with pytest.raises(ValueError):
         weighted_mean([1, 2], [1, -1])
+
+def test_weighted_mean_zero_total_weight():
+    with pytest.raises(ValueError):
+        weighted_mean([1, 2], [0, 0])
+
+
+import pytest
+from stats_util import population_stddev
+
+def test_population_stddev_empty():
+    with pytest.raises(ValueError):
+        population_stddev([])
+
+def test_population_stddev_single():
+    assert population_stddev([5]) == 0.0
+
+def test_population_stddev_constant():
+    assert population_stddev([3, 3, 3, 3]) == 0.0
+
+def test_population_stddev_basic():
+    # Population stddev of [2, 4, 4, 4, 5, 5, 7, 9]
+    # Mean = 5, Squared diffs = [9, 1, 1, 1, 0, 0, 4, 16], Sum = 32
+    # Variance = 32 / 8 = 4, StdDev = 2.0
+    values = [2, 4, 4, 4, 5, 5, 7, 9]
+    assert population_stddev(values) == 2.0
+
 
 def test_weighted_mean_zero_total_weight():
     with pytest.raises(ValueError):
