@@ -150,3 +150,21 @@ def test_weighted_mean_negative_weights():
 def test_weighted_mean_zero_total_weight():
     with pytest.raises(ValueError):
         weighted_mean([1, 2], [0, 0])
+
+
+import pytest
+from stats_util import moving_average
+
+def test_moving_average_window_one():
+    assert moving_average([1, 2, 3], 1) == [1.0, 2.0, 3.0]
+
+def test_moving_average_standard():
+    assert moving_average([1, 2, 3, 4, 5], 3) == [2.0, 3.0, 4.0]
+
+def test_moving_average_invalid_windows():
+    with pytest.raises(ValueError):
+        moving_average([1, 2, 3], 0)
+    with pytest.raises(ValueError):
+        moving_average([1, 2, 3], -1)
+    with pytest.raises(ValueError):
+        moving_average([1, 2, 3], 4)
