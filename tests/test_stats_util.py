@@ -250,3 +250,28 @@ def test_rank_options_input_unchanged():
     scores_copy = scores.copy()
     rank_options(scores)
     assert scores == scores_copy
+
+
+import pytest
+from stats_util import clamp
+
+
+def test_clamp_within_range():
+    assert clamp(5, 0, 10) == 5
+
+
+def test_clamp_below_low():
+    assert clamp(-5, 0, 10) == 0
+
+
+def test_clamp_above_high():
+    assert clamp(15, 0, 10) == 10
+
+
+def test_clamp_equal_bounds():
+    assert clamp(5, 5, 5) == 5
+
+
+def test_clamp_invalid_bounds():
+    with pytest.raises(ValueError):
+        clamp(5, 10, 0)
