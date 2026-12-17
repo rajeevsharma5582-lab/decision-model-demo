@@ -1,5 +1,5 @@
 import pytest
-from stats_util import mean
+from stats_util import value_range,  mean
 
 
 def test_mean_normal():
@@ -36,3 +36,25 @@ def test_median_original_input_unchanged():
     copy = list(original)
     median(original)
     assert original == copy
+
+
+def test_mean_empty():
+    with pytest.raises(ValueError):
+        mean([])
+
+
+import pytest
+from stats_util import value_range
+
+def test_value_range_basic():
+    assert value_range([1, 5, 9]) == 8
+
+def test_value_range_negatives():
+    assert value_range([-5, -1, 3]) == 8
+
+def test_value_range_single_value():
+    assert value_range([42]) == 0
+
+def test_value_range_empty():
+    with pytest.raises(ValueError):
+        value_range([])

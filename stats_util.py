@@ -19,3 +19,9 @@ def median(values):
         return sorted_values[mid]
     else:
         return (sorted_values[mid - 1] + sorted_values[mid]) / 2.0
+
+
+def value_range(values):
+    if not values:
+        raise ValueError("Values list cannot be empty")
+    return max(values) - min(values)
