@@ -250,3 +250,17 @@ def test_rank_options_input_unchanged():
     scores_copy = scores.copy()
     rank_options(scores)
     assert scores == scores_copy
+
+
+import pytest
+from stats_util import percentage_change
+
+def test_percentage_change_increase():
+    assert percentage_change(100, 150) == 50.0
+
+def test_percentage_change_decrease():
+    assert percentage_change(200, 100) == -50.0
+
+def test_percentage_change_zero_old_raises_value_error():
+    with pytest.raises(ValueError):
+        percentage_change(0, 100)
