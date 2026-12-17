@@ -68,3 +68,22 @@ def weighted_mean(values, weights):
         raise ValueError("Total weight cannot be zero.")
         
     return sum(v * w for v, w in zip(values, weights)) / total_weight
+
+
+def moving_average(values, window):
+    if window <= 0 or window > len(values):
+        raise ValueError("Invalid window size")
+    
+    float_values = [float(v) for v in values]
+    if window == 1:
+        return float_values
+        
+    result = []
+    current_sum = sum(float_values[:window])
+    result.append(current_sum / window)
+    
+    for i in range(window, len(float_values)):
+        current_sum += float_values[i] - float_values[i - window]
+        result.append(current_sum / window)
+        
+    return result
