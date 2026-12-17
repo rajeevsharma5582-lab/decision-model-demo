@@ -5,3 +5,17 @@ def mean(values):
     if not values:
         raise ValueError("List is empty")
     return float(sum(values)) / len(values)
+
+
+def median(values):
+    if not values:
+        raise ValueError("Cannot calculate median of an empty list.")
+    
+    sorted_values = sorted(values)
+    n = len(sorted_values)
+    mid = n // 2
+    
+    if n % 2 == 1:
+        return sorted_values[mid]
+    else:
+        return (sorted_values[mid - 1] + sorted_values[mid]) / 2.0
