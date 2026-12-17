@@ -68,3 +68,14 @@ def weighted_mean(values, weights):
         raise ValueError("Total weight cannot be zero.")
         
     return sum(v * w for v, w in zip(values, weights)) / total_weight
+
+
+def rank_options(scores: dict) -> list:
+    """Sorts option names by descending score, ties preserve insertion order.
+
+    Empty mapping returns [], input mapping remains unchanged.
+    """
+    if not scores:
+        return []
+    # sorted() is stable, preserving insertion order for ties
+    return sorted(scores.keys(), key=scores.get, reverse=True)
